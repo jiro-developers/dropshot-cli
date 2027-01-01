@@ -12,12 +12,26 @@ JIRO Inc. builds [Dropshot AI Studio](https://aistudio.dropshot.io/), a workspac
 
 ## Quickstart
 
-This release candidate installs from source. Use Node.js 22.22.3 or later and a Dropshot account.
+Install the [release candidate](https://github.com/jiro-developers/dropshot-cli/releases/tag/v0.1.0-rc.0) with Homebrew. The [Dropshot tap](https://github.com/jiro-developers/homebrew-tap) includes Node.js and FFmpeg as dependencies.
+
+```sh
+brew install jiro-developers/tap/dropshot
+```
+
+<details>
+<summary>Install from source with Node.js 22.22.3 or later</summary>
 
 ```sh
 git clone https://github.com/jiro-developers/dropshot-cli.git
 cd dropshot-cli
 npm install --global --install-links --ignore-scripts .
+```
+
+</details>
+
+Connect your Dropshot account and list the available models.
+
+```sh
 dropshot login
 dropshot models
 ```
@@ -27,7 +41,7 @@ Login opens your browser. Pick two image models from the catalog and copy their 
 <details>
 <summary>Run without a global install</summary>
 
-From the cloned directory, run these commands and use `node cli.js` in place of `dropshot` below.
+Clone the repository as shown above. From the cloned directory, run these commands and use `node cli.js` in place of `dropshot` below.
 
 ```sh
 npm ci --ignore-scripts
@@ -52,7 +66,7 @@ PROMPT='A tiny orange rocket launching from a porcelain teacup, billowing clouds
 dropshot compare "$PROMPT" --models "$A,$B"
 ```
 
-Review the quote before running the next command. Each model creates a separate paid job. Install FFmpeg for the automatic comparison grid.
+Review the quote before running the next command. Each model creates a separate paid job. The automatic comparison grid requires FFmpeg, included with the Homebrew install.
 
 ```sh
 dropshot compare "$PROMPT" --models "$A,$B" --run --out ./renders
