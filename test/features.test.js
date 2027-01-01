@@ -221,6 +221,11 @@ test('paid file retries reuse the CDN address and reject changed content', async
     );
     return plans[0].options;
   };
+  await assert.rejects(apply(true), {
+    message:
+      'Missing upload recovery data. Check existing jobs before submitting again.',
+  });
+  assert.equal(put.mock.callCount(), 0);
   assert.deepEqual(await apply(false), await apply(true));
   await writeFile(file, 'changed');
   await assert.rejects(apply(true), /Changed/);

@@ -81,13 +81,16 @@ async function resolveUploads(uploads, call, request, inputs) {
     privatePath(dir, true);
     path = join(dir, request.id + '.json');
     if (request.retry) {
-      const record = JSON.parse(
-        await readFile(privatePath(path), 'utf8').catch(() => {
-          throw Error(
-            'Missing upload recovery data. Check existing jobs before submitting again.',
-          );
-        }),
-      );
+      let record;
+      try {
+        record = JSON.parse(await readFile(privatePath(path), 'utf8'));
+      } catch (error) {
+        if (error.code !== 'ENOENT' && !(error instanceof SyntaxError))
+          throw error;
+        throw Error(
+          'Missing upload recovery data. Check existing jobs before submitting again.',
+        );
+      }
       if (
         record.fingerprint !== fingerprint ||
         Date.now() - record.created >= 86400000 ||
