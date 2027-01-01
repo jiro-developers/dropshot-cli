@@ -20,7 +20,7 @@ Try the CLI without a global install using Node.js 22.22.3 or later.
 npx @dropshot/cli
 ```
 
-To follow the examples below, install the [release candidate](https://github.com/jiro-developers/dropshot-cli/releases/tag/v0.1.0-rc.0) with **one** of these commands.
+To follow the examples below, install the [release candidate](https://github.com/jiro-developers/dropshot-cli/releases/tag/v0.1.0-rc.1) with **one** of these commands.
 
 | Install with | Command |
 | --- | --- |
