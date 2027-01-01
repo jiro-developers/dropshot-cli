@@ -2,6 +2,8 @@
 
 # Dropshot CLI
 
+[**npm · @dropshot/cli**](https://www.npmjs.com/package/@dropshot/cli) · [Homebrew Tap](https://github.com/jiro-developers/homebrew-tap) · [GitHub Releases](https://github.com/jiro-developers/dropshot-cli/releases)
+
 Generate images, video and voice from your terminal. Try the same prompt across models, see the estimated credits for each, and save the results side by side.
 
 [Quickstart](#quickstart) · [Compare models](#compare-models) · [Codex & Claude](#agent-setup) · [Security](SECURITY.md) · [Open AI Studio](https://aistudio.dropshot.io/)
@@ -12,11 +14,20 @@ JIRO Inc. builds [Dropshot AI Studio](https://aistudio.dropshot.io/), a workspac
 
 ## Quickstart
 
-Install the [release candidate](https://github.com/jiro-developers/dropshot-cli/releases/tag/v0.1.0-rc.0) with Homebrew. The [Dropshot tap](https://github.com/jiro-developers/homebrew-tap) includes Node.js and FFmpeg as dependencies.
+Try the CLI without a global install using Node.js 22.22.3 or later.
 
 ```sh
-brew install jiro-developers/tap/dropshot
+npx @dropshot/cli
 ```
+
+To follow the examples below, install the [release candidate](https://github.com/jiro-developers/dropshot-cli/releases/tag/v0.1.0-rc.0) with **one** of these commands.
+
+| Install with | Command |
+| --- | --- |
+| [npm](https://www.npmjs.com/package/@dropshot/cli) | `npm install -g @dropshot/cli` |
+| [Homebrew](https://github.com/jiro-developers/homebrew-tap) | `brew install jiro-developers/tap/dropshot` |
+
+Homebrew installs Node.js and FFmpeg. With npm, install FFmpeg separately for comparison grids.
 
 <details>
 <summary>Install from source with Node.js 22.22.3 or later</summary>
