@@ -22,7 +22,8 @@
     "node": ">=22.22.3"
   },
   "scripts": {
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "pack:check": "node scripts/check-pack.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.3",
