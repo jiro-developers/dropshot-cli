@@ -1,0 +1,36 @@
+{
+  "name": "@dropshot/cli",
+  "version": "0.1.0-rc.0",
+  "description": "Generate media from the terminal with Dropshot AI Studio",
+  "type": "module",
+  "bin": {
+    "dropshot": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "welcome.js",
+    "setup.js",
+    "grid.js",
+    "media.js",
+    "security.js",
+    "auth.js",
+    "commands.js",
+    "package.json",
+    "SKILL.md"
+  ],
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@resvg/resvg-js": "^2.6.2",
+    "open": "^10.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jiro-developers/dropshot-cli.git"
+  }
+}

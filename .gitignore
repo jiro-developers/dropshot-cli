@@ -1,0 +1,17 @@
+node_modules/
+*.tgz
+.env*
+.DS_Store
+renders/
+dev-results/
+.dropshot-cli/
+*.key
+*.pem
+*.p12
+*.pfx
+*.p8
+.npmrc
+session.json
+*-session.json
+file-retries/
+*.log
