@@ -142,3 +142,7 @@ Signing out or signing in again removes recovery data. Check existing jobs befor
 ## Session and display
 
 The CLI stores OAuth credentials in `~/.dropshot-cli/session.json` with owner-only permissions on Unix. Keep this file private. Run `dropshot logout` to remove the local session. This does not revoke remote consent. Set `NO_COLOR=1` for plain text.
+
+## License
+
+[MIT](LICENSE) © 2027 JIRO Inc.
