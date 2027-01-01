@@ -17,7 +17,13 @@ async function temp(t) {
 test('setup installs both skill files once and preserves edits', async (t) => {
   const dir = await temp(t);
   const { paths } = await setup('all', dir);
-  assert.equal(paths.length, 2);
+  const source = new URL('../skills/dropshot-cli/SKILL.md', import.meta.url);
+  const expected = await readFile(source, 'utf8');
+  for (const root of ['.agents', '.claude']) {
+    const file = join(dir, root, 'skills', 'dropshot-cli', 'SKILL.md');
+    assert.ok(paths.includes(file));
+    assert.equal(await readFile(file, 'utf8'), expected);
+  }
   assert.deepEqual((await setup('all', dir)).paths, paths);
   await writeFile(paths[0], 'local');
   await assert.rejects(setup('codex', dir), /Kept/);

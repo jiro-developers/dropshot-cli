@@ -10,7 +10,8 @@ const npm = (...args) => execFileSync(process.execPath, [process.env.npm_execpat
 try {
   const [pack] = JSON.parse(npm('pack', '--ignore-scripts', '--json', '--pack-destination', dir));
   const expected = [
-    'README.md', 'SKILL.md', 'package.json', 'cli.js', 'commands.js',
+    ...pkg.files.filter(file => /^skills\/[a-z0-9]+(?:-[a-z0-9]+)*\/SKILL\.md$/.test(file)),
+    'README.md', 'package.json', 'cli.js', 'commands.js',
     'media.js', 'auth.js', 'security.js', 'grid.js', 'welcome.js', 'setup.js',
     ...(pkg.license ? ['LICENSE'] : []),
   ];
@@ -18,6 +19,15 @@ try {
   npm('install', '--prefix', dir, '--ignore-scripts', '--no-fund', '--no-audit', join(dir, pack.filename));
   const bin = join(dir, 'node_modules', pkg.name, 'cli.js');
   assert.equal(execFileSync(process.execPath, [bin, '--version'], { encoding: 'utf8' }).trim(), pkg.version);
+  const home = join(dir, 'home');
+  const result = JSON.parse(execFileSync(process.execPath, [bin, 'setup', 'all'], {
+    env: { ...process.env, HOME: home, USERPROFILE: home }, encoding: 'utf8',
+  }));
+  const skills = expected.filter(file => file.startsWith('skills/'));
+  assert.ok(skills.includes('skills/dropshot-cli/SKILL.md'));
+  const installed = ['.agents', '.claude'].flatMap(root =>
+    skills.map(file => join(home, root, file)));
+  assert.deepEqual(result.paths.sort(), installed.sort());
   assert.throws(() => execFileSync(process.execPath, [bin, '--version'], {
     env: { ...process.env, DROPSHOT_ENV: 'dev' }, stdio: 'pipe',
   }), /supports DROPSHOT_ENV=prod only/);
