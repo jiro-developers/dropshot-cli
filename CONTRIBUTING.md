@@ -21,3 +21,10 @@ npm run pack:check
 ```
 
 Describe the behavior change and the checks you ran. Use mocks for generation tests. Keep session files, private media URLs and credentials out of commits and screenshots. See the [security policy](SECURITY.md) for private reports.
+
+## Adding a skill
+
+Put each user-facing skill in `skills/<name>/SKILL.md`. Use lowercase letters,
+digits and single hyphens. Match the frontmatter name to the directory name.
+List the exact file in `package.json` under `files` so setup and packaging use
+the same list. Run `npm run pack:check` to test both agent installations.

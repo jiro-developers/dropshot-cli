@@ -16,7 +16,7 @@
     "auth.js",
     "commands.js",
     "package.json",
-    "SKILL.md"
+    "skills/dropshot-cli/SKILL.md"
   ],
   "engines": {
     "node": ">=22.22.3"

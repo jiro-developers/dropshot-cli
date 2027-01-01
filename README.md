@@ -128,9 +128,11 @@ Each path is uploaded once per command, including multi-model comparisons.
 ## Agent setup
 
 Run `dropshot setup all` after installing the executable, or replace `all`
-with `codex` or `claude`. Restart the agent. Setup writes only the packaged
-SKILL.md under ~/.agents/skills/dropshot-cli or ~/.claude/skills/dropshot-cli
-and preserves existing edits.
+with `codex` or `claude`. Restart the agent after setup.
+
+The [Dropshot CLI skill](skills/dropshot-cli/SKILL.md) installs under
+`~/.agents/skills/dropshot-cli/` for Codex or `~/.claude/skills/dropshot-cli/`
+for Claude. Setup preserves local edits.
 
 ## Run a paid job
 
