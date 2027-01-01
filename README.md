@@ -6,21 +6,40 @@
 
 Generate images, video and voice from your terminal. Try the same prompt across models, see the estimated credits for each, and save the results side by side.
 
-[Quickstart](#quickstart) · [Compare models](#compare-models) · [Codex & Claude](#agent-setup) · [Security](SECURITY.md) · [Open AI Studio](https://aistudio.dropshot.io/)
-
-## About Dropshot
-
-JIRO Inc. builds [Dropshot AI Studio](https://aistudio.dropshot.io/), a workspace where creators can sketch a scene, turn a still into a video and add a voiceover. You can work visually in Canvas or script those steps with the CLI. The CLI reads the live model catalog through Dropshot’s MCP server, so you can discover new models and their options with `dropshot models`.
+[Install](#quickstart) · [Game icons](#make-a-game-inventory) · [Teaser](#animate-a-product-shot) · [Compare models](#compare-models) · [Codex & Claude](#agent-setup) · [Security](SECURITY.md) · [Open AI Studio](https://aistudio.dropshot.io/)
 
 ## Quickstart
 
-Try the CLI without a global install using Node.js 22.22.3 or later.
+On macOS or Linux, [inspect the installer](install.sh) or run it directly.
 
 ```sh
-npx @dropshot/cli
+curl -fsSL https://raw.githubusercontent.com/jiro-developers/dropshot-cli/main/install.sh | sh
 ```
 
-To follow the examples below, install the [release candidate](https://github.com/jiro-developers/dropshot-cli/releases/tag/v0.1.0-rc.1) with **one** of these commands.
+The script uses Homebrew when available. Otherwise it needs Node.js 22.22.3+ and npm,
+verifies the [RC.1 archive](https://github.com/jiro-developers/dropshot-cli/releases/tag/v0.1.0-rc.1)
+against a pinned SHA-256 digest and installs under `~/.local`. Follow the printed PATH
+step if needed. It leaves existing commands and shell profiles alone.
+
+```sh
+dropshot login
+dropshot models
+```
+
+Approve the login in your browser. Choose a text-to-image model from the catalog
+and paste its exact `name` below. **This first command estimates credits. Only
+`--run` submits a paid generation.**
+
+```sh
+A='first-image-model-name'
+dropshot image "Pixel art brass lantern, amber glow, midnight blue background" --model "$A"
+```
+
+<details>
+<summary>Other install options, including Windows</summary>
+
+With Node.js 22.22.3+, try `npx @dropshot/cli` without a global install.
+The npm channel and GitHub prerelease can differ. Check `dropshot --version`.
 
 | Install with | Command |
 | --- | --- |
@@ -40,27 +59,60 @@ npm install --global --install-links --ignore-scripts .
 
 </details>
 
-Connect your Dropshot account and list the available models.
-
-```sh
-dropshot login
-dropshot models
-```
-
-Login opens your browser. Pick two image models from the catalog and copy their **`name`** values into the A and B variables below.
-
-<details>
-<summary>Run without a global install</summary>
-
-Clone the repository as shown above. From the cloned directory, run these commands and use `node cli.js` in place of `dropshot` below.
-
-```sh
-npm ci --ignore-scripts
-node cli.js login
-node cli.js models
-```
-
 </details>
+
+## Make a game inventory
+
+Start with one lantern. Can you still recognize its handle at 32 pixels?
+Settle the silhouette before paying for a whole set. In Bash or Zsh, save
+the art direction and quote one icon using the model you chose above.
+
+```sh
+mkdir -p renders/lantern-v1
+STYLE='Pixel art inventory icon, thick navy outline, amber highlights, centered on flat teal, no text, no shadow'
+printf '%s\n' "$STYLE. A brass lantern with a large curved handle." > renders/lantern-v1/prompt.txt
+printf '%s\n' "$A" > renders/lantern-v1/model.txt
+dropshot image "$(cat renders/lantern-v1/prompt.txt)" --model "$A"
+```
+
+If the estimate fits your budget, run this **once**. The image lands beside
+its prompt and model. Keep the job ID so you can resume a download with
+[`dropshot get`](#run-a-paid-job).
+
+```sh
+dropshot image "$(cat renders/lantern-v1/prompt.txt)" --model "$A" --run --out renders/lantern-v1
+```
+
+Happy with the lantern? Quote the other two items with the same palette.
+This loop saves the prompts and skips any item you already drafted.
+
+```sh
+for item in compass key; do
+  dir="renders/$item-v1"
+  mkdir -p "$dir"
+  [ ! -e "$dir/prompt.txt" ] || continue
+  printf '%s\n' "$STYLE. A brass $item." > "$dir/prompt.txt"
+  printf '%s\n' "$A" > "$dir/model.txt"
+  dropshot image "$(cat "$dir/prompt.txt")" --model "$A"
+done
+```
+
+## Animate a product shot
+
+Turn an approved packshot into a short teaser. Choose a video model that
+accepts a starting image. Replace `start_frame` with its actual input field.
+**The estimate uploads the photo.** Use a file you have permission to share.
+
+```sh
+VIDEO_MODEL='image-to-video-model-name'
+dropshot models show "$VIDEO_MODEL"
+SHOT='Keep the bottle and label still. Move a narrow band of sunlight across the glass.'
+dropshot video "$SHOT" --model "$VIDEO_MODEL" --file start_frame=./bottle.png
+```
+
+After reviewing the quote, append `--run --out ./renders/teaser` to the last
+command to generate and download the clip. Check the label on the final frame
+before cutting it into the ad.
 
 ## Compare models
 
@@ -68,7 +120,7 @@ node cli.js models
 
 ![Seedream 5.5 surrounds the rocket with clouds of milk. Flux 3.1 Image Fast catches the splash above the cup.](docs/images/compare.jpg)
 
-Get an estimate in Bash or Zsh. **Generation only starts with `--run`.**
+Choose two different image model names from `dropshot models`. Get an estimate in Bash or Zsh. **Generation only starts with `--run`.**
 
 ```sh
 A='first-image-model-name'
@@ -130,6 +182,14 @@ Each path is uploaded once per command, including multi-model comparisons.
 Run `dropshot setup all` after installing the executable, or replace `all`
 with `codex` or `claude`. Restart the agent after setup.
 
+Try this in your agent after restarting it.
+
+> I need a thumbnail for a coffee review. Find two image models that support
+> 16:9. Quote the same shot on both, a red mug on the right with empty space
+> on the left for a headline. Show the cost per model and the total. Wait for
+> my approval before spending credits. Then save both images and a labeled
+> comparison in ./renders/coffee.
+
 The [Dropshot CLI skill](skills/dropshot-cli/SKILL.md) installs under
 `~/.agents/skills/dropshot-cli/` for Codex or `~/.claude/skills/dropshot-cli/`
 for Claude. Setup preserves local edits.
@@ -169,6 +229,10 @@ Signing out or signing in again removes recovery data. Check existing jobs befor
 ## Session and display
 
 The CLI stores OAuth credentials in `~/.dropshot-cli/session.json` with owner-only permissions on Unix. Keep this file private. Run `dropshot logout` to remove the local session. This does not revoke remote consent. Set `NO_COLOR=1` for plain text.
+
+## About Dropshot
+
+JIRO Inc. builds [Dropshot AI Studio](https://aistudio.dropshot.io/), a workspace where creators can sketch a scene, turn a still into a video and add a voiceover. Work visually in Canvas or script those steps with the CLI. Run `dropshot models` to see the live MCP catalog.
 
 ## Contributing
 
